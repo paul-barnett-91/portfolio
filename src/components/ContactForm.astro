@@ -1,23 +1,76 @@
-<form class="card" onsubmit="return false">
-	<label><span class="eyebrow">Name</span><input type="text" name="name" placeholder="Jane Smith" autocomplete="name" /></label>
-	<label><span class="eyebrow">Email</span><input type="email" name="email" placeholder="jane@company.com" autocomplete="email" /></label>
-	<label class="full"><span class="eyebrow">Message</span><textarea name="message" placeholder="What are you building?"></textarea></label>
+---
+import { contactForm, profile } from '../data/portfolio';
+---
+
+<form class="card" id="contact-form" action={contactForm.endpoint} method="POST">
+	<input type="hidden" name="access_key" value={contactForm.accessKey} />
+	<input type="hidden" name="subject" value={contactForm.subject} />
+	<input type="hidden" name="from_name" value={`${profile.name} — Portfolio`} />
+	<!-- Honeypot: bots fill this in, people never see it -->
+	<input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+	<label><span class="eyebrow">Name</span><input type="text" name="name" placeholder="Jane Smith" autocomplete="name" required /></label>
+	<label><span class="eyebrow">Email</span><input type="email" name="email" placeholder="jane@company.com" autocomplete="email" required /></label>
+	<label class="full"><span class="eyebrow">Message</span><textarea name="message" placeholder="What are you building?" required></textarea></label>
 	<div class="foot">
-		<span class="eyebrow">No spam, ever.</span>
+		<span class="eyebrow status" role="status" aria-live="polite" data-status>No spam, ever.</span>
 		<button class="btn primary" type="submit">Send message <span class="arr">→</span></button>
 	</div>
 </form>
 
+<script>
+	const form = document.querySelector<HTMLFormElement>('#contact-form');
+	const status = form?.querySelector<HTMLElement>('[data-status]');
+	const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+	form?.addEventListener('submit', async (event) => {
+		event.preventDefault();
+		if (!status || !button) return;
+
+		const setStatus = (text: string, state: 'idle' | 'success' | 'error') => {
+			status.textContent = text;
+			status.dataset.state = state;
+		};
+
+		button.disabled = true;
+		setStatus('Sending…', 'idle');
+
+		try {
+			const response = await fetch(form.action, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+				body: JSON.stringify(Object.fromEntries(new FormData(form))),
+			});
+			const result = await response.json();
+
+			if (response.ok && result.success) {
+				form.reset();
+				setStatus("Thanks — I'll be in touch soon.", 'success');
+			} else {
+				setStatus(result.message || 'Something went wrong. Please try again.', 'error');
+			}
+		} catch {
+			setStatus('Could not send. Check your connection and try again.', 'error');
+		} finally {
+			button.disabled = false;
+		}
+	});
+</script>
+
 <style>
 	form { padding: 36px 38px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 	.full { grid-column: 1 / -1; }
+	.botcheck { display: none; }
 	label { display: grid; gap: 8px; }
 	label .eyebrow { color: var(--ink); }
 	input, textarea { font: 15.5px var(--body); border: var(--b); border-radius: 4px; padding: 12px 14px; background: var(--bg); color: var(--ink); outline: none; transition: box-shadow .18s, background .18s; }
 	input::placeholder, textarea::placeholder { color: #a7a298; }
 	input:focus, textarea:focus { background: #fff; box-shadow: 3px 3px 0 var(--accent); }
 	textarea { min-height: 140px; resize: vertical; }
-	.foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+	.foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 4px; }
+	.status[data-state='success'] { color: var(--live); }
+	.status[data-state='error'] { color: #c2412d; }
+	button:disabled { opacity: .6; cursor: progress; transform: none; box-shadow: none; }
 
 	@media (max-width: 920px) {
 		form { grid-template-columns: 1fr; }

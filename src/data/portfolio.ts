@@ -82,3 +82,10 @@ export const contactLinks = [
   { label: 'github.com/username', kind: 'GitHub', href: '#' },
   { label: 'linkedin.com/in/username', kind: 'LinkedIn', href: '#' },
 ];
+
+// Web3Forms access keys are public by design: they are sent in the page's HTML.
+export const contactForm = {
+  endpoint: 'https://api.web3forms.com/submit',
+  accessKey: '7c5b155e-22cf-4b40-aeda-e6a2270376c0',
+  subject: 'New message from your portfolio',
+};
