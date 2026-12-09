@@ -11,7 +11,7 @@ import { contactLinks } from '../data/portfolio';
 			<h3>Got a role or a project? <span>Let's talk.</span></h3>
 			<p>I'm open to senior and lead back-end roles, remote or hybrid across the UK.</p>
 			<div class="links">
-				{contactLinks.map((link) => <a href={link.href}>{link.label} <span>{link.kind.toUpperCase()}</span></a>)}
+				{contactLinks.map((link) => <a href={link.href} target="_blank">{link.label} <span>{link.kind.toUpperCase()}</span></a>)}
 			</div>
 		</div>
 		<ContactForm />
