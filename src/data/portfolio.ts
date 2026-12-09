@@ -10,7 +10,7 @@ export const profile = {
 export const nav = [
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Work', href: '#work' },
+  { label: 'Work History ', href: '#work' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -68,7 +68,7 @@ export const jobs = [
     description: 'Agency specialising in PHP development and SaaS projects and custom API integrations.',
   },
   {
-    years: '2013 — 2018',
+    years: '2012 — 2018',
     title: 'Web Developer',
     company: 'Lighthouse',
     description: 'Marketing agency building Wordpress sites.',
