@@ -75,7 +75,7 @@ export const jobs = [
   },
 ];
 
-export const cvHref = '#';
+export const cvHref = '/paul-barnett-cv.pdf';
 
 export const contactLinks = [
   // { label: 'hello@example.com', kind: 'Email', href: 'mailto:hello@example.com' },
