@@ -78,9 +78,9 @@ export const jobs = [
 export const cvHref = '#';
 
 export const contactLinks = [
-  { label: 'hello@example.com', kind: 'Email', href: 'mailto:hello@example.com' },
-  { label: 'github.com/username', kind: 'GitHub', href: '#' },
-  { label: 'linkedin.com/in/username', kind: 'LinkedIn', href: '#' },
+  // { label: 'hello@example.com', kind: 'Email', href: 'mailto:hello@example.com' },
+  { label: 'github.com/paul-barnett-91', kind: 'GitHub', href: 'https://github.com/paul-barnett-91' },
+  { label: 'linkedin.com/in/paul-barnett', kind: 'LinkedIn', href: 'https://www.linkedin.com/in/paul-barnett-5a11286a/' },
 ];
 
 // Web3Forms access keys are public by design: they are sent in the page's HTML.
