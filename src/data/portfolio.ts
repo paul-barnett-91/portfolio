@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Paul Barnett',
   initials: 'PB',
-  role: 'Senior Developer, Bronze Labs',
+  role: 'Senior Developer',
   base: 'Shrewsbury, UK',
   experience: '13 years',
   status: 'Open to senior & lead roles',
