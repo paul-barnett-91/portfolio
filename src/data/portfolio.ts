@@ -56,22 +56,22 @@ export const projects: { title: string; description: string; glyph: string; stac
 export const jobs = [
   {
     years: '2023 — Now',
-    title: 'Senior Developer',
+    title: 'Senior Backend Developer',
     company: 'Bronze Labs',
     description: 'Node.js/GraphQL services for an AI-led social care management platform hosted on Azure.',
     current: true,
   },
   {
     years: '2018 — 2023',
-    title: 'Developer',
-    company: 'Previous Company',
-    description: 'Placeholder: multi-language web projects across PHP, Python and Node.js.',
+    title: 'Web Developer/Senior Web Developer',
+    company: 'Reech',
+    description: 'Agency specialising in PHP development and SaaS projects and custom API integrations.',
   },
   {
     years: '2013 — 2018',
     title: 'Web Developer',
-    company: 'Earlier Company',
-    description: 'Placeholder: early-career role description goes here.',
+    company: 'Lighthouse',
+    description: 'Marketing agency building Wordpress sites.',
   },
 ];
 
