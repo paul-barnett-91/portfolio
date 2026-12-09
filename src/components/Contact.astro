@@ -1,0 +1,36 @@
+---
+import SectionTitle from './SectionTitle.astro';
+import ContactForm from './ContactForm.astro';
+import { contactLinks } from '../data/portfolio';
+---
+
+<section id="contact">
+	<SectionTitle number="04" title="Say hello" aside="Replies within 48h" />
+	<div class="contact">
+		<div class="side card">
+			<h3>Got a role or a project? <span>Let's talk.</span></h3>
+			<p>I'm open to senior and lead back-end roles, remote or hybrid across the UK.</p>
+			<div class="links">
+				{contactLinks.map((link) => <a href={link.href}>{link.label} <span>{link.kind.toUpperCase()}</span></a>)}
+			</div>
+		</div>
+		<ContactForm />
+	</div>
+</section>
+
+<style>
+	.contact { display: grid; grid-template-columns: 1fr 1.35fr; gap: 28px; }
+	.card.side { background: var(--ink); color: var(--bg); padding: 36px 38px; display: flex; flex-direction: column; border-color: var(--ink); }
+	h3 { font-family: var(--display); font-size: 36px; font-weight: 700; letter-spacing: -.03em; line-height: 1.05; margin-bottom: 16px; }
+	h3 span { color: var(--warm); }
+	p { color: #b9b4aa; }
+	.links { margin-top: auto; padding-top: 36px; }
+	.links a { display: flex; justify-content: space-between; padding: 14px 0; border-top: 1px solid #3a3833; font-size: 15px; font-weight: 500; transition: padding .18s, color .18s; }
+	.links a:last-child { border-bottom: 1px solid #3a3833; }
+	.links a span { font-family: var(--mono); font-size: 12px; color: #8b867c; align-self: center; }
+	.links a:hover { color: var(--warm); padding-left: 6px; }
+
+	@media (max-width: 920px) {
+		.contact { grid-template-columns: 1fr; }
+	}
+</style>

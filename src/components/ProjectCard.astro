@@ -1,0 +1,47 @@
+---
+import type { Tint } from '../data/portfolio';
+
+interface Props {
+	index: number;
+	title: string;
+	description: string;
+	glyph: string;
+	stack: string[];
+	href: string;
+	tint: Tint;
+}
+
+const { index, title, description, glyph, stack, href, tint } = Astro.props;
+const idx = `P—${String(index).padStart(2, '0')}`;
+---
+
+<a class:list={['project', 'card', 'lift', `tint-${tint}`]} href={href}>
+	<div class="top"><span class="eyebrow idx">{idx}</span><span class="glyph" aria-hidden="true">{glyph}</span></div>
+	<div class="body">
+		<h3>{title} <span class="go" aria-hidden="true">↗</span></h3>
+		<p>{description}</p>
+		<div class="stack">{stack.map((s) => <span>{s}</span>)}</div>
+	</div>
+</a>
+
+<style>
+	.project { display: flex; flex-direction: column; overflow: hidden; }
+	.top {
+		height: 168px; border-bottom: var(--b); position: relative; display: grid; place-items: center;
+		background-image: radial-gradient(rgba(28, 27, 25, .14) 1px, transparent 1px); background-size: 14px 14px;
+	}
+	.tint-accent .top { background-color: var(--accent-tint); }
+	.tint-warm .top { background-color: var(--warm-tint); }
+	.tint-green .top { background-color: var(--green-tint); }
+	.glyph { font-family: var(--mono); font-size: 34px; font-weight: 500; width: 84px; height: 84px; display: grid; place-items: center; background: var(--surface); border: var(--b); border-radius: 4px; transition: transform .25s; }
+	.project:hover .glyph { transform: rotate(-6deg) scale(1.05); }
+	.idx { position: absolute; top: 12px; left: 14px; }
+	.body { padding: 22px 24px 24px; flex: 1; display: flex; flex-direction: column; }
+	h3 { font-family: var(--display); font-size: 22px; font-weight: 700; letter-spacing: -.015em; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+	.go { font-size: 18px; color: var(--muted); transition: transform .18s, color .18s; }
+	.project:hover .go { transform: translate(2px, -2px); color: var(--accent); }
+	p { color: var(--muted); font-size: 15px; margin-top: 8px; flex: 1; }
+	.stack { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--hair); font-family: var(--mono); font-size: 12px; }
+	.stack span { color: var(--accent); }
+	.stack span + span::before { content: '/'; color: var(--hair); margin-right: 6px; }
+</style>

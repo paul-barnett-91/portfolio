@@ -1,0 +1,43 @@
+---
+import SectionTitle from './SectionTitle.astro';
+import { cvHref, jobs } from '../data/portfolio';
+---
+
+<section id="work">
+	<SectionTitle number="03" title="Work history" aside="2013 — present" />
+	<div class="jobs">
+		{jobs.map((job) => (
+			<div class:list={['job', { current: job.current }]}>
+				<span class="yr">{job.years}</span>
+				<div>
+					<h3>{job.title} <small>{job.company}</small></h3>
+					<p>{job.description}</p>
+				</div>
+				<span class="go" aria-hidden="true">↗</span>
+			</div>
+		))}
+	</div>
+	<a class="cv" href={cvHref}>Download full CV →</a>
+</section>
+
+<style>
+	.jobs { border: var(--b); border-radius: 4px; background: var(--surface); overflow: hidden; }
+	.job { display: grid; grid-template-columns: 180px 1fr 40px; align-items: start; gap: 32px; padding: 28px 32px; border-bottom: 1px solid var(--hair); transition: background .18s; }
+	.job:last-child { border-bottom: 0; }
+	.job:hover { background: var(--bg); }
+	.yr { font-family: var(--mono); font-size: 13px; padding-top: 5px; color: var(--muted); }
+	.current .yr { color: var(--ink); }
+	.current .yr::before { content: '●'; color: var(--live); margin-right: 8px; }
+	h3 { font-family: var(--display); font-size: 23px; font-weight: 700; letter-spacing: -.015em; line-height: 1.2; }
+	h3 small { font-family: var(--body); font-size: 15px; font-weight: 500; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
+	p { margin-top: 6px; color: var(--muted); font-size: 15.5px; max-width: 64ch; }
+	.go { width: 36px; height: 36px; border: var(--b); border-radius: 4px; display: grid; place-items: center; font-size: 15px; opacity: 0; transform: translateX(-6px); transition: opacity .18s, transform .18s; }
+	.job:hover .go { opacity: 1; transform: none; }
+	.cv { margin-top: 20px; display: inline-flex; gap: 8px; font-weight: 600; font-size: 15px; border-bottom: 1.5px solid var(--ink); padding-bottom: 1px; }
+	.cv:hover { color: var(--accent); border-color: var(--accent); }
+
+	@media (max-width: 920px) {
+		.job { grid-template-columns: 1fr; gap: 6px; padding: 22px; }
+		.go { display: none; }
+	}
+</style>

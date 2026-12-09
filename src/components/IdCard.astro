@@ -1,0 +1,35 @@
+---
+import { profile } from '../data/portfolio';
+
+const rows = [
+	{ label: 'Name', value: profile.name },
+	{ label: 'Role', value: profile.role },
+	{ label: 'Base', value: profile.base },
+	{ label: 'XP', value: profile.experience },
+];
+---
+
+<div class="idcard card">
+	<div class="head"><span class="eyebrow">Developer profile</span><span class="eyebrow">#0013</span></div>
+	<div class="face"><div class="mono-init">{profile.initials}</div></div>
+	<dl>
+		{rows.map((row) => <><dt>{row.label}</dt><dd>{row.value}</dd></>)}
+	</dl>
+</div>
+
+<style>
+	.idcard { padding: 0; overflow: hidden; box-shadow: 8px 8px 0 var(--accent-tint), 8px 8px 0 1.5px var(--ink); }
+	.head { display: flex; justify-content: space-between; padding: 12px 18px; border-bottom: var(--b); }
+	.face {
+		aspect-ratio: 5/4; display: grid; place-items: center; border-bottom: var(--b);
+		background-color: var(--accent-tint);
+		background-image: linear-gradient(var(--hair) 1px, transparent 1px), linear-gradient(90deg, var(--hair) 1px, transparent 1px);
+		background-size: 22px 22px;
+	}
+	.mono-init { font-family: var(--display); font-weight: 800; font-size: 88px; letter-spacing: -.04em; width: 168px; height: 168px; display: grid; place-items: center; background: var(--surface); border: var(--b); border-radius: 50%; }
+	dl { display: grid; grid-template-columns: 72px 1fr; font-size: 14.5px; }
+	dt, dd { padding: 11px 18px; border-bottom: 1px solid var(--hair); }
+	dt { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-right: 0; display: flex; align-items: center; }
+	dd { font-weight: 600; }
+	dl > :nth-last-child(-n+2) { border-bottom: 0; }
+</style>

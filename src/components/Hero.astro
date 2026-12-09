@@ -1,0 +1,33 @@
+---
+import IdCard from './IdCard.astro';
+import { profile } from '../data/portfolio';
+---
+
+<section class="hero">
+	<div>
+		<div class="status">{profile.status}</div>
+		<h1>Back-end systems,<br /><span class="hl">built to last.</span></h1>
+		<p>I'm Paul, a <strong>senior developer</strong> who designs APIs and cloud services that keep working long after launch day.</p>
+		<div class="buttons">
+			<a class="btn primary" href="#projects">See my work <span class="arr">→</span></a>
+			<a class="btn" href="#contact">Get in touch</a>
+		</div>
+	</div>
+	<IdCard />
+</section>
+
+<style>
+	.hero { padding: 88px 0 104px; border-top: 0; display: grid; grid-template-columns: 1.45fr 1fr; gap: 64px; align-items: center; }
+	.status { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12.5px; padding: 6px 12px 6px 10px; border: var(--b); border-radius: 999px; background: var(--surface); margin-bottom: 28px; }
+	.status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 3px #d3eedf; }
+	h1 { font-family: var(--display); font-weight: 800; font-size: clamp(52px, 7.4vw, 96px); line-height: .95; letter-spacing: -.035em; }
+	.hl { position: relative; white-space: nowrap; }
+	.hl::after { content: ''; position: absolute; left: -.04em; right: -.04em; bottom: .06em; height: .26em; background: var(--warm); z-index: -1; border-radius: 2px; }
+	p { font-size: 19px; margin-top: 28px; max-width: 44ch; color: var(--muted); }
+	p strong { color: var(--ink); font-weight: 600; }
+	.buttons { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
+
+	@media (max-width: 920px) {
+		.hero { grid-template-columns: 1fr; padding: 56px 0 72px; gap: 48px; }
+	}
+</style>

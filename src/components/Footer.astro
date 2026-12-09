@@ -1,0 +1,17 @@
+---
+import { profile } from '../data/portfolio';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+	<div class="wrap">
+		<span class="eyebrow">© {year} {profile.name}</span>
+		<span class="eyebrow">Built with Astro</span>
+	</div>
+</footer>
+
+<style>
+	footer { border-top: 1px solid var(--hair); padding: 26px 0 40px; }
+	.wrap { display: flex; justify-content: space-between; }
+</style>
