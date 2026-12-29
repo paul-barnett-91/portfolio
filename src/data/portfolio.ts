@@ -8,10 +8,10 @@ export const profile = {
 };
 
 export const nav = [
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Work History ', href: '#work' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About', href: '/#about' },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'Work History ', href: '/#work' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export const stripItems = ['Node.js', 'GraphQL', 'Azure', 'TypeScript', 'PostgreSQL', 'PHP', 'Python', 'Docker', '13 years shipping'];
@@ -22,35 +22,6 @@ export const figures = [
   { value: '13+', label: 'Years' },
   { value: '4', label: 'Languages' },
   { value: 'BSc', label: 'CompSci' },
-];
-
-export type Tint = 'accent' | 'warm' | 'green';
-
-export const projects: { title: string; description: string; glyph: string; stack: string[]; href: string; tint: Tint }[] = [
-  {
-    title: 'Care Management API',
-    description: 'GraphQL services for scheduling, care plans and medication records.',
-    glyph: '{ }',
-    stack: ['Node', 'GraphQL', 'Azure'],
-    href: '#',
-    tint: 'accent',
-  },
-  {
-    title: 'Event Pipeline',
-    description: "Queue-driven processing for audit trails and notifications that doesn't drop messages.",
-    glyph: '→→',
-    stack: ['Service Bus', 'TypeScript'],
-    href: '#',
-    tint: 'warm',
-  },
-  {
-    title: 'Platform Migration',
-    description: 'A PHP monolith moved to modular services, with zero downtime.',
-    glyph: '⇄',
-    stack: ['PHP', 'Node', 'Docker'],
-    href: '#',
-    tint: 'green',
-  },
 ];
 
 export const jobs = [

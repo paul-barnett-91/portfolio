@@ -1,0 +1,29 @@
+# DRAFT: the block copy and screenshots below are placeholders. Replace with real detail.
+# This project has no metrics block, to show that metrics are optional.
+title: Event Pipeline
+description: Queue-driven processing for audit trails and notifications that doesn't drop messages.
+glyph: '→→'
+stack: [Service Bus, TypeScript]
+tint: warm
+order: 2
+featured: true
+
+blocks:
+  - type: text
+    heading: Overview
+    body: |
+      Placeholder copy. Explain why audit trails and notifications needed to be processed through a queue, and what "doesn't drop messages" meant in practice.
+
+  - type: media
+    heading: How it works
+    body: |
+      Placeholder copy. Walk through the flow of an event from publish to consumer, including retries and dead-lettering.
+    image: ../../assets/projects/placeholder-dashboard.svg
+    alt: Placeholder screenshot of a monitoring dashboard
+    caption: Replace with a real screenshot.
+    layout: full
+
+  - type: text
+    heading: What I learned
+    body: |
+      Placeholder copy. A short reflection on what you'd keep or change next time.

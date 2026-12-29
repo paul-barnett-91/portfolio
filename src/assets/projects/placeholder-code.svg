@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#0f141b"/>
+  <g font-family="monospace" font-size="30">
+    <g fill="#5b6676" text-anchor="end">
+      <text x="90" y="150">1</text><text x="90" y="205">2</text><text x="90" y="260">3</text><text x="90" y="315">4</text><text x="90" y="370">5</text><text x="90" y="425">6</text><text x="90" y="480">7</text><text x="90" y="535">8</text><text x="90" y="590">9</text>
+    </g>
+    <text x="130" y="150"><tspan fill="#c084fc">type</tspan><tspan fill="#60a5fa"> Query</tspan><tspan fill="#e6edf3"> {</tspan></text>
+    <text x="190" y="205"><tspan fill="#f472b6">placeholder</tspan><tspan fill="#8b96a5">(</tspan><tspan fill="#f472b6">id</tspan><tspan fill="#8b96a5">: </tspan><tspan fill="#60a5fa">ID!</tspan><tspan fill="#8b96a5">): </tspan><tspan fill="#60a5fa">Screenshot</tspan></text>
+    <text x="130" y="260" fill="#e6edf3">}</text>
+    <text x="130" y="370"><tspan fill="#c084fc">type</tspan><tspan fill="#60a5fa"> Screenshot</tspan><tspan fill="#e6edf3"> {</tspan></text>
+    <text x="190" y="425"><tspan fill="#f472b6">replaceMe</tspan><tspan fill="#8b96a5">: </tspan><tspan fill="#60a5fa">Boolean!</tspan></text>
+    <text x="190" y="480"><tspan fill="#f472b6">withA</tspan><tspan fill="#8b96a5">: </tspan><tspan fill="#fbbf24">"real capture"</tspan></text>
+    <text x="130" y="535" fill="#e6edf3">}</text>
+  </g>
+  <rect x="0" y="700" width="1600" height="300" fill="#0c1117"/>
+  <rect x="0" y="700" width="1600" height="2" fill="#232c38"/>
+  <g font-family="monospace" font-size="26">
+    <text x="60" y="770" fill="#4ade80">$ <tspan fill="#e6edf3">npm run test</tspan></text>
+    <text x="60" y="830" fill="#4ade80">✓ <tspan fill="#8b96a5">all checks passed</tspan></text>
+  </g>
+  <text x="800" y="975" fill="#5b6676" font-family="monospace" font-size="22" text-anchor="middle">placeholder screenshot</text>
+</svg>

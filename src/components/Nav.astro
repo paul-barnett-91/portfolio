@@ -4,7 +4,7 @@ import { nav, profile } from '../data/portfolio';
 
 <nav>
 	<div class="wrap">
-		<a class="logo" href="#"><b>{profile.initials}</b><span class="name">{profile.name}</span><span class="cursor" aria-hidden="true">_</span></a>
+		<a class="logo" href="/"><b>{profile.initials}</b><span class="name">{profile.name}</span><span class="cursor" aria-hidden="true">_</span></a>
 		<ul>
 			{nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
 		</ul>

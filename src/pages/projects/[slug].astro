@@ -1,0 +1,104 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import ProjectBlocks from '../../components/project/ProjectBlocks.astro';
+import { getProjects, projectHref, type Project } from '../../lib/projects';
+import { profile } from '../../data/portfolio';
+
+export const getStaticPaths = (async () => {
+	const projects = await getProjects();
+	return projects.map((project, i) => ({
+		params: { slug: project.id },
+		props: { project, prev: projects[i - 1], next: projects[i + 1] },
+	}));
+}) satisfies GetStaticPaths;
+
+interface Props {
+	project: Project;
+	prev?: Project;
+	next?: Project;
+}
+
+const { project, prev, next } = Astro.props;
+const { title, description, glyph, stack, tint, year, role, links, blocks } = project.data;
+
+const meta = [
+	{ label: 'Stack', value: stack.join(' / ') },
+	year && { label: 'Year', value: year },
+	role && { label: 'Role', value: role },
+].filter((item): item is { label: string; value: string } => Boolean(item));
+---
+
+<Layout title={`${title} — ${profile.name}`} description={description}>
+	<Nav />
+	<main class:list={['wrap', `tint-${tint}`]}>
+		<header class="head">
+			<div class="crumbs"><a href="/">~</a>/<a href="/projects/">projects</a>/<span class="here">{project.id}</span></div>
+			<div class="title">
+				<span class="glyph-tile" aria-hidden="true">{glyph}</span>
+				<h1>{title}</h1>
+			</div>
+			<p class="lead">{description}</p>
+			<dl class="meta">
+				{meta.map((m) => <div><dt>{m.label}</dt><dd>{m.value}</dd></div>)}
+			</dl>
+			{links.length > 0 && (
+				<div class="links">
+					{links.map((link, i) => (
+						<a class:list={['btn', { primary: i === 0 }]} href={link.href} target="_blank" rel="noopener noreferrer">
+							{link.label} <span class="arr" aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
+						</a>
+					))}
+				</div>
+			)}
+		</header>
+
+		<article>
+			<ProjectBlocks blocks={blocks} />
+		</article>
+
+		<nav class="pager" aria-label="More projects">
+			{prev
+				? <a class="prev" href={projectHref(prev)}><span class="eyebrow">← Previous</span><b>{prev.data.title}</b></a>
+				: <span />}
+			<a class="all" href="/projects/">All projects</a>
+			{next
+				? <a class="next" href={projectHref(next)}><span class="eyebrow">Next →</span><b>{next.data.title}</b></a>
+				: <span />}
+		</nav>
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	main { padding-bottom: 96px; }
+	.head { padding: 72px 0 64px; margin-bottom: 72px; border-bottom: 1px solid var(--hair); }
+	.title { display: flex; align-items: center; gap: 24px; margin: 22px 0 18px; }
+	.glyph-tile { width: 72px; height: 72px; font-size: 26px; }
+	h1 { font-family: var(--display); font-weight: 700; font-size: clamp(38px, 5.4vw, 64px); letter-spacing: -.035em; line-height: 1.05; }
+	.lead { font-size: 20px; color: var(--muted); max-width: 52ch; }
+	.meta { display: flex; flex-wrap: wrap; gap: 12px 48px; margin-top: 32px; }
+	.meta dt { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+	.meta dd { font-family: var(--mono); font-size: 14px; color: var(--tint); margin-top: 2px; }
+	.links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+	article { margin-bottom: 96px; }
+
+	.pager { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding-top: 40px; border-top: 1px solid var(--hair); }
+	.pager .prev, .pager .next { display: flex; flex-direction: column; gap: 4px; padding: 18px 22px; border: var(--b); border-radius: var(--radius); background: var(--surface); transition: border-color .18s; }
+	.pager .next { text-align: right; }
+	.pager a:hover { border-color: var(--accent); }
+	.pager b { font-family: var(--display); font-weight: 600; font-size: 18px; }
+	.all { font-family: var(--mono); font-size: 13.5px; color: var(--accent); padding: 10px 16px; border: 1px solid rgba(74, 222, 128, .35); border-radius: 8px; }
+	.all:hover { background: var(--accent-glow); }
+
+	@media (max-width: 920px) {
+		.title { gap: 16px; }
+		.glyph-tile { width: 56px; height: 56px; font-size: 20px; }
+		.pager { grid-template-columns: 1fr; }
+		.pager > span { display: none; }
+		.pager .next { text-align: left; }
+		.all { justify-self: start; order: 3; }
+	}
+</style>

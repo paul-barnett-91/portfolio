@@ -1,0 +1,34 @@
+# DRAFT: the block copy, metrics and screenshots below are placeholders. Replace with real detail.
+title: Platform Migration
+description: A PHP monolith moved to modular services, with zero downtime.
+glyph: '⇄'
+stack: [PHP, Node, Docker]
+tint: green
+order: 3
+featured: true
+
+blocks:
+  - type: text
+    heading: Starting point
+    body: |
+      Placeholder copy. Describe the monolith: its size, its age and why it needed to change.
+
+  - type: media
+    heading: Migration strategy
+    body: |
+      Placeholder copy. Explain how functionality was carved out into modular services one piece at a time while the PHP application kept serving traffic.
+
+      Use this paragraph for how the services were containerised with Docker.
+    image: ../../assets/projects/placeholder-dashboard.svg
+    alt: Placeholder screenshot of a service dashboard
+    caption: Replace with a real screenshot.
+    layout: left
+
+  - type: metrics
+    items:
+      - value: '0'
+        label: Downtime
+        detail: During the cut-over
+      - value: '00'
+        label: Placeholder metric
+        detail: Replace with a real figure

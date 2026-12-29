@@ -1,5 +1,5 @@
 ---
-import type { Tint } from '../data/portfolio';
+import type { Tint } from '../content.config';
 
 interface Props {
 	index: number;
@@ -20,15 +20,12 @@ const idx = `P—${String(index).padStart(2, '0')}`;
 	<div class="body">
 		<h3>{title} <span class="go" aria-hidden="true">↗</span></h3>
 		<p>{description}</p>
-		<div class="stack">{stack.map((s) => <span>{s}</span>)}</div>
+		<div class="stack chips">{stack.map((s) => <span>{s}</span>)}</div>
 	</div>
 </a>
 
 <style>
-	.project { display: flex; flex-direction: column; overflow: hidden; --tint: var(--accent); --tint-glow: rgba(74, 222, 128, .14); }
-	.tint-accent { --tint: var(--blue); --tint-glow: rgba(96, 165, 250, .14); }
-	.tint-warm { --tint: var(--amber); --tint-glow: rgba(251, 191, 36, .12); }
-	.tint-green { --tint: var(--accent); --tint-glow: rgba(74, 222, 128, .12); }
+	.project { display: flex; flex-direction: column; overflow: hidden; }
 	.top {
 		height: 160px; border-bottom: var(--b); position: relative; display: grid; place-items: center;
 		background-color: #0c1117;
@@ -44,6 +41,5 @@ const idx = `P—${String(index).padStart(2, '0')}`;
 	.go { font-size: 17px; color: var(--dim); transition: transform .18s, color .18s; }
 	.project:hover .go { transform: translate(2px, -2px); color: var(--tint); }
 	p { color: var(--muted); font-size: 15px; margin-top: 8px; flex: 1; }
-	.stack { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 20px; }
-	.stack span { font-family: var(--mono); font-size: 11.5px; color: var(--tint); background: var(--tint-glow); border-radius: 999px; padding: 3px 10px; }
+	.stack { margin-top: 20px; }
 </style>

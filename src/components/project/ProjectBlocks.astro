@@ -1,0 +1,32 @@
+---
+import type { ProjectBlock } from '../../lib/projects';
+import TextBlock from './TextBlock.astro';
+import MediaBlock from './MediaBlock.astro';
+import MetricsBlock from './MetricsBlock.astro';
+
+interface Props {
+	blocks: ProjectBlock[];
+}
+
+const { blocks } = Astro.props;
+---
+
+<div class="blocks">
+	{blocks.map((block) => {
+		switch (block.type) {
+			case 'text':
+				return <TextBlock {...block} />;
+			case 'media':
+				return <MediaBlock {...block} />;
+			case 'metrics':
+				return <MetricsBlock {...block} />;
+		}
+	})}
+</div>
+
+<style>
+	.blocks { display: flex; flex-direction: column; gap: 80px; }
+	@media (max-width: 920px) {
+		.blocks { gap: 56px; }
+	}
+</style>

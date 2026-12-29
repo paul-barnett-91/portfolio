@@ -1,0 +1,54 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import ProjectRow from '../../components/project/ProjectRow.astro';
+import Pagination from '../../components/project/Pagination.astro';
+import { getProjects, PROJECTS_PER_PAGE, type Project } from '../../lib/projects';
+import { profile } from '../../data/portfolio';
+
+// Page 1 is /projects/, then /projects/2/, /projects/3/ …
+export const getStaticPaths = (async ({ paginate }) => {
+	const projects = await getProjects();
+	return paginate(projects, { pageSize: PROJECTS_PER_PAGE });
+}) satisfies GetStaticPaths;
+
+interface Props {
+	page: Page<Project>;
+}
+
+const { page } = Astro.props;
+const pageSuffix = page.currentPage > 1 ? ` (page ${page.currentPage})` : '';
+---
+
+<Layout title={`Projects${pageSuffix} — ${profile.name}`} description={`An archive of projects by ${profile.name}.`}>
+	<Nav />
+	<main class="wrap">
+		<header class="head">
+			<div class="crumbs"><a href="/">~</a>/<span class="here">projects</span></div>
+			<h1>Project archive</h1>
+			<p class="eyebrow count">
+				{page.total === 0
+					? 'No projects yet.'
+					: `// Showing ${page.start + 1}–${page.end + 1} of ${page.total} · page ${page.currentPage} of ${page.lastPage}`}
+			</p>
+		</header>
+
+		<ol class="list">
+			{page.data.map((project, i) => (
+				<li><ProjectRow project={project} index={page.start + i + 1} /></li>
+			))}
+		</ol>
+
+		<Pagination currentPage={page.currentPage} lastPage={page.lastPage} base="/projects/" />
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	main { padding-bottom: 96px; }
+	.head { padding: 72px 0 40px; }
+	h1 { font-family: var(--display); font-weight: 700; font-size: clamp(40px, 5.6vw, 64px); letter-spacing: -.035em; line-height: 1.05; margin: 18px 0 14px; }
+	.list { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px; }
+</style>

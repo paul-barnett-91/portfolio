@@ -1,18 +1,23 @@
 ---
 import SectionTitle from './SectionTitle.astro';
 import ProjectCard from './ProjectCard.astro';
-import { projects } from '../data/portfolio';
+import { getProjects, projectHref } from '../lib/projects';
+
+const projects = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
 ---
 
 <section id="projects">
 	<SectionTitle number="02" title="Project highlights" aside="Selected work" />
 	<div class="projects">
-		{projects.map((project, i) => <ProjectCard index={i + 1} {...project} />)}
+		{projects.map((project, i) => <ProjectCard index={i + 1} href={projectHref(project)} {...project.data} />)}
 	</div>
+	<a class="all" href="/projects/">View all projects <span aria-hidden="true">→</span></a>
 </section>
 
 <style>
 	.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+	.all { margin-top: 28px; display: inline-flex; gap: 8px; font-family: var(--mono); font-size: 14px; color: var(--accent); border: 1px solid rgba(74, 222, 128, .35); border-radius: 8px; padding: 10px 16px; transition: background .18s, border-color .18s; }
+	.all:hover { background: var(--accent-glow); border-color: var(--accent); }
 
 	@media (max-width: 920px) {
 		.projects { grid-template-columns: 1fr; }

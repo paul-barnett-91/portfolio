@@ -1,0 +1,52 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { toParagraphs } from '../../lib/projects';
+
+interface Props {
+	heading?: string;
+	body: string;
+	image: ImageMetadata;
+	alt: string;
+	caption?: string;
+	layout: 'left' | 'right' | 'full';
+}
+
+const { heading, body, image, alt, caption, layout } = Astro.props;
+---
+
+<section class:list={['block', 'media', `layout-${layout}`]}>
+	<div class="copy">
+		{heading && <h2 class="block-title">{heading}</h2>}
+		<div class="block-prose">
+			{toParagraphs(body).map((p) => <p>{p}</p>)}
+		</div>
+	</div>
+	<figure>
+		<div class="frame">
+			<div class="bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span></div>
+			<Image src={image} alt={alt} widths={[640, 960, 1280, 1600]} sizes={layout === 'full' ? '(max-width: 1160px) 100vw, 1100px' : '(max-width: 920px) 100vw, 560px'} />
+		</div>
+		{caption && <figcaption>{caption}</figcaption>}
+	</figure>
+</section>
+
+<style>
+	.media { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; }
+	.layout-left figure { order: -1; }
+	.layout-full { grid-template-columns: 1fr; gap: 28px; }
+	.layout-full .copy { max-width: 72ch; }
+
+
+	.frame { border: var(--b); border-radius: var(--radius); overflow: hidden; background: var(--surface); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9); }
+	.bar { padding: 10px 14px; border-bottom: var(--b); background: var(--surface-2); display: flex; }
+	.dots i { width: 9px; height: 9px; }
+	img { display: block; width: 100%; height: auto; }
+	figcaption { font-family: var(--mono); font-size: 12.5px; color: var(--dim); margin-top: 12px; }
+	figcaption::before { content: '// '; color: var(--accent); }
+
+	@media (max-width: 920px) {
+		.media { grid-template-columns: 1fr; gap: 28px; }
+		.layout-left figure { order: 0; }
+	}
+</style>

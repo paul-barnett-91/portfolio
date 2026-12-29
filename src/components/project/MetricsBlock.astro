@@ -1,0 +1,43 @@
+---
+interface Props {
+	heading?: string;
+	items: { value: string; label: string; detail?: string }[];
+}
+
+const { heading, items } = Astro.props;
+---
+
+<section class="block metrics">
+	{heading && <h2 class="block-title">{heading}</h2>}
+	<dl style={`--cols: ${items.length}`}>
+		{items.map((item) => (
+			<div class="metric">
+				<dt>{item.label}</dt>
+				<dd>
+					<b>{item.value}</b>
+					{item.detail && <span>{item.detail}</span>}
+				</dd>
+			</div>
+		))}
+	</dl>
+</section>
+
+<style>
+	dl { display: grid; grid-template-columns: repeat(var(--cols), 1fr); border: var(--b); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+	.metric { display: flex; flex-direction: column; padding: 28px 28px 26px; position: relative; }
+	.metric + .metric { border-left: var(--b); }
+	.metric::before { content: ''; position: absolute; top: 0; left: 28px; width: 28px; height: 2px; background: var(--accent); }
+	/* Visual order: value, label, detail (the DOM keeps dt before dd) */
+	dd { display: contents; }
+	dt { order: 2; margin-top: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--ink); letter-spacing: .02em; }
+	dd b { order: 1; display: block; font-family: var(--display); font-size: 44px; font-weight: 700; letter-spacing: -.03em; line-height: 1; color: var(--accent); }
+	dd span { order: 3; display: block; margin-top: 4px; font-size: 14px; color: var(--dim); }
+
+	@media (max-width: 920px) {
+		dl { grid-template-columns: 1fr 1fr; }
+		.metric + .metric { border-left: 0; }
+		.metric { border-top: var(--b); }
+		.metric:nth-child(-n+2) { border-top: 0; }
+		.metric:nth-child(even) { border-left: var(--b); }
+	}
+</style>

@@ -1,0 +1,41 @@
+---
+interface Props {
+	currentPage: number;
+	lastPage: number;
+	/** URL of page 1, e.g. /projects/. Page n lives at `${base}${n}/`. */
+	base: string;
+}
+
+const { currentPage, lastPage, base } = Astro.props;
+const href = (n: number) => (n === 1 ? base : `${base}${n}/`);
+const pages = Array.from({ length: lastPage }, (_, i) => i + 1);
+---
+
+{lastPage > 1 && (
+	<nav class="pagination" aria-label="Pagination">
+		{currentPage > 1
+			? <a class="step" href={href(currentPage - 1)} rel="prev">← Prev</a>
+			: <span class="step" aria-hidden="true">← Prev</span>}
+		<ol>
+			{pages.map((n) => (
+				<li>
+					{n === currentPage
+						? <span class="num current" aria-current="page">{n}</span>
+						: <a class="num" href={href(n)} aria-label={`Page ${n}`}>{n}</a>}
+				</li>
+			))}
+		</ol>
+		{currentPage < lastPage
+			? <a class="step" href={href(currentPage + 1)} rel="next">Next →</a>
+			: <span class="step" aria-hidden="true">Next →</span>}
+	</nav>
+)}
+
+<style>
+	.pagination { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: var(--mono); font-size: 13.5px; }
+	ol { display: flex; gap: 6px; list-style: none; }
+	.num, .step { display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 14px; border: var(--b); border-radius: 8px; color: var(--muted); background: var(--surface); transition: border-color .15s, color .15s, background .15s; }
+	a:hover { border-color: var(--accent); color: var(--accent); }
+	.current { border-color: var(--accent); color: var(--bg); background: var(--accent); font-weight: 600; }
+	span.step { opacity: .35; }
+</style>

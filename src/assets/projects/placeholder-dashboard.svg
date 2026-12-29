@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#0f141b"/>
+  <rect x="0" y="64" width="300" height="936" fill="#0c1117"/>
+  <g fill="#232c38"><rect x="40" y="120" width="200" height="18" rx="6"/><rect x="40" y="170" width="160" height="18" rx="6"/><rect x="40" y="220" width="180" height="18" rx="6"/><rect x="40" y="270" width="140" height="18" rx="6"/></g>
+  <rect x="40" y="120" width="200" height="18" rx="6" fill="#4ade80" opacity=".5"/>
+  <g fill="#141a23" stroke="#232c38" stroke-width="2">
+    <rect x="360" y="120" width="360" height="170" rx="14"/><rect x="760" y="120" width="360" height="170" rx="14"/><rect x="1160" y="120" width="380" height="170" rx="14"/>
+    <rect x="360" y="330" width="1180" height="400" rx="14"/>
+    <rect x="360" y="770" width="580" height="180" rx="14"/><rect x="980" y="770" width="560" height="180" rx="14"/>
+  </g>
+  <g fill="#4ade80"><rect x="400" y="200" width="120" height="40" rx="6"/></g>
+  <g fill="#60a5fa"><rect x="800" y="200" width="150" height="40" rx="6"/></g>
+  <g fill="#fbbf24"><rect x="1200" y="200" width="100" height="40" rx="6"/></g>
+  <polyline points="400,680 520,620 640,640 760,560 880,590 1000,480 1120,510 1240,430 1360,450 1500,380" fill="none" stroke="#4ade80" stroke-width="5" stroke-linejoin="round"/>
+  <polyline points="400,700 520,690 640,660 760,670 880,630 1000,640 1120,600 1240,610 1360,570 1500,560" fill="none" stroke="#60a5fa" stroke-width="4" stroke-linejoin="round" opacity=".7"/>
+  <text x="800" y="990" fill="#5b6676" font-family="monospace" font-size="22" text-anchor="middle">placeholder screenshot</text>
+</svg>
