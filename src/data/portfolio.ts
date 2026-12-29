@@ -26,20 +26,20 @@ export const figures = [
 
 export const jobs = [
   {
-    years: '2023 — Now',
+    years: '2023 — 2027',
     title: 'Senior Backend Developer',
     company: 'Bronze Labs',
     description: 'Node.js/GraphQL services for an AI-led social care management platform hosted on Azure.',
     current: true,
   },
   {
-    years: '2018 — 2023',
+    years: '2019 — 2023',
     title: 'Web Developer/Senior Web Developer',
     company: 'Reech',
-    description: 'Agency specialising in PHP development and SaaS projects and custom API integrations.',
+    description: 'Agency specialising in PHP development of SaaS projects and custom API integrations.',
   },
   {
-    years: '2012 — 2018',
+    years: '2012 — 2019',
     title: 'Web Developer',
     company: 'Lighthouse',
     description: 'Marketing agency building Wordpress sites.',
