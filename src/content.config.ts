@@ -41,17 +41,29 @@ const projects = defineCollection({
 				.array(
 					z.discriminatedUnion('type', [
 						textBlock,
-						/** Paragraphs alongside a screenshot. */
-						z.object({
-							type: z.literal('media'),
-							heading: z.string().optional(),
-							body,
-							image: image(),
-							alt: z.string(),
-							caption: z.string().optional(),
-							/** Which side the screenshot sits on; `full` puts it full width below the text. */
-							layout: z.enum(['left', 'right', 'full']).default('right'),
-						}),
+						/**
+						 * Paragraphs alongside screenshots. Give either one screenshot
+						 * (`image` + `alt`, optional `caption`) or several in `images`,
+						 * which are shown as a carousel.
+						 */
+						z
+							.object({
+								type: z.literal('media'),
+								heading: z.string().optional(),
+								body,
+								image: image().optional(),
+								alt: z.string().optional(),
+								caption: z.string().optional(),
+								images: z
+									.array(z.object({ image: image(), alt: z.string(), caption: z.string().optional() }))
+									.min(1)
+									.optional(),
+								/** Which side the screenshots sit on; `full` puts them full width below the text. */
+								layout: z.enum(['left', 'right', 'full']).default('right'),
+							})
+							.refine((b) => (b.images ? !b.image : Boolean(b.image && b.alt)), {
+								message: 'A media block needs either `image` and `alt`, or an `images` list (not both).',
+							}),
 						/** Optional figures, 1–4 per block. */
 						z.object({
 							type: z.literal('metrics'),

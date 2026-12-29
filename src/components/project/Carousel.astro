@@ -1,0 +1,182 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image, getImage } from 'astro:assets';
+
+export interface Slide {
+	image: ImageMetadata;
+	alt: string;
+	caption?: string;
+}
+
+interface Props {
+	slides: Slide[];
+	/** `sizes` attribute for the responsive images. */
+	sizes: string;
+	/** Accessible name for the carousel, e.g. the block heading. */
+	label?: string;
+}
+
+const { slides, sizes, label = 'Screenshots' } = Astro.props;
+const many = slides.length > 1;
+const hasCaptions = slides.some((s) => s.caption);
+
+// Full-resolution versions for the click-to-preview lightbox (see Lightbox.astro).
+// SVGs already scale to any size, so they are used as-is.
+const fullSize = await Promise.all(
+	slides.map((s) => (s.image.format === 'svg' ? { src: s.image.src } : getImage({ src: s.image, width: s.image.width, format: 'webp' }))),
+);
+---
+
+<div
+	class:list={['carousel', { many }]}
+	data-gallery
+	data-carousel={many ? '' : undefined}
+	role={many ? 'region' : undefined}
+	aria-roledescription={many ? 'carousel' : undefined}
+	aria-label={many ? label : undefined}
+>
+	<div class="frame">
+		<div class="bar">
+			<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+			{many && <span class="count" aria-hidden="true" data-count>1 / {slides.length}</span>}
+		</div>
+		<div class="track" data-track tabindex={many ? 0 : undefined} aria-label={many ? `${label}: use the arrow keys to move between screenshots` : undefined}>
+			{slides.map((slide, i) => (
+				<div
+					class="slide"
+					role={many ? 'group' : undefined}
+					aria-roledescription={many ? 'slide' : undefined}
+					aria-label={many ? `${i + 1} of ${slides.length}` : undefined}
+				>
+					<button
+						type="button"
+						class="zoom"
+						data-zoom
+						data-full={fullSize[i].src}
+						data-width={slide.image.width}
+						data-height={slide.image.height}
+						data-alt={slide.alt}
+						data-zoom-caption={slide.caption}
+						aria-haspopup="dialog"
+					>
+						<Image src={slide.image} alt={slide.alt} widths={[640, 960, 1280, 1600]} sizes={sizes} />
+						<span class="zoom-hint" aria-hidden="true">⤢ View full size</span>
+						<span class="sr-only">(opens full-size preview)</span>
+					</button>
+				</div>
+			))}
+		</div>
+	</div>
+
+	{(hasCaptions || many) && (
+		<div class="below">
+			<div class="captions">
+				{slides.map((slide, i) => (
+					<p class:list={['caption', { active: i === 0 }]} data-caption aria-hidden={i === 0 ? undefined : 'true'}>{slide.caption}</p>
+				))}
+			</div>
+			{many && (
+				<div class="controls">
+					<button type="button" class="step" data-prev aria-label="Previous screenshot" disabled>←</button>
+					<div class="pips">
+						{slides.map((_, i) => (
+							<button type="button" class="pip" data-pip aria-label={`Show screenshot ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>
+						))}
+					</div>
+					<button type="button" class="step" data-next aria-label="Next screenshot">→</button>
+				</div>
+			)}
+		</div>
+	)}
+</div>
+
+<script>
+	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+	document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+		const track = root.querySelector<HTMLElement>('[data-track]')!;
+		const slides = Array.from(track.children) as HTMLElement[];
+		const pips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pip]'));
+		const captions = Array.from(root.querySelectorAll<HTMLElement>('[data-caption]'));
+		const count = root.querySelector<HTMLElement>('[data-count]');
+		const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+		const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+		let current = 0;
+		root.classList.add('ready');
+
+		const update = (index: number) => {
+			current = index;
+			pips.forEach((pip, i) => (i === index ? pip.setAttribute('aria-current', 'true') : pip.removeAttribute('aria-current')));
+			captions.forEach((caption, i) => {
+				caption.classList.toggle('active', i === index);
+				caption.toggleAttribute('aria-hidden', i !== index);
+			});
+			if (count) count.textContent = `${index + 1} / ${slides.length}`;
+			prev.disabled = index === 0;
+			next.disabled = index === slides.length - 1;
+		};
+
+		const go = (index: number) => {
+			const target = Math.max(0, Math.min(slides.length - 1, index));
+			track.scrollTo({ left: target * track.clientWidth, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+		};
+
+		// Keep the controls in step with swipes, scroll-snap and button presses.
+		let frame = 0;
+		track.addEventListener('scroll', () => {
+			cancelAnimationFrame(frame);
+			frame = requestAnimationFrame(() => {
+				const index = Math.round(track.scrollLeft / track.clientWidth);
+				if (index !== current) update(index);
+			});
+		});
+
+		prev.addEventListener('click', () => go(current - 1));
+		next.addEventListener('click', () => go(current + 1));
+		pips.forEach((pip, i) => pip.addEventListener('click', () => go(i)));
+		track.addEventListener('keydown', (event) => {
+			if (event.key === 'ArrowLeft') { event.preventDefault(); go(current - 1); }
+			if (event.key === 'ArrowRight') { event.preventDefault(); go(current + 1); }
+		});
+
+		// Stay on the same slide when the layout width changes.
+		window.addEventListener('resize', () => track.scrollTo({ left: current * track.clientWidth }));
+	});
+</script>
+
+<style>
+	.frame { border: var(--b); border-radius: var(--radius); overflow: hidden; background: var(--surface); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9); }
+	.bar { padding: 10px 14px; border-bottom: var(--b); background: var(--surface-2); display: flex; align-items: center; justify-content: space-between; }
+	.dots i { width: 9px; height: 9px; }
+	.count { font-family: var(--mono); font-size: 11.5px; color: var(--dim); }
+
+	.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+	.track::-webkit-scrollbar { display: none; }
+	.track:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 0; }
+	.slide { flex: 0 0 100%; scroll-snap-align: start; display: flex; align-items: center; }
+	img { display: block; width: 100%; height: auto; }
+
+	/* Click to open the full-size preview */
+	.zoom { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+	.zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 0; }
+	.zoom-hint { position: absolute; right: 12px; bottom: 12px; font: 500 12px var(--mono); color: var(--ink); background: rgba(10, 13, 18, .82); border: var(--b); border-radius: 6px; padding: 5px 10px; opacity: 0; transform: translateY(4px); transition: opacity .18s, transform .18s; pointer-events: none; }
+	.zoom:hover .zoom-hint, .zoom:focus-visible .zoom-hint { opacity: 1; transform: none; }
+	@media (hover: none) { .zoom-hint { opacity: 1; transform: none; } }
+
+	.below { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-top: 12px; }
+	.captions { display: grid; flex: 1; }
+	.caption { grid-area: 1 / 1; font-family: var(--mono); font-size: 12.5px; color: var(--dim); visibility: hidden; opacity: 0; transition: opacity .2s; }
+	.caption:empty { display: none; }
+	.caption.active { visibility: visible; opacity: 1; }
+	.caption:not(:empty)::before { content: '// '; color: var(--accent); }
+
+	/* Buttons only work with JS, so show them once the script has run; swiping works without it. */
+	.controls { display: none; align-items: center; gap: 10px; flex-shrink: 0; }
+	.ready .controls { display: flex; }
+	.step { width: 32px; height: 32px; display: grid; place-items: center; font: 14px var(--mono); color: var(--muted); background: var(--surface); border: var(--b); border-radius: 8px; cursor: pointer; transition: border-color .15s, color .15s; }
+	.step:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+	.step:disabled { opacity: .35; cursor: default; }
+	.pips { display: flex; gap: 6px; }
+	.pip { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: var(--line); cursor: pointer; transition: width .2s, background .2s; }
+	.pip[aria-current='true'] { width: 22px; background: var(--accent); }
+</style>

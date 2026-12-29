@@ -1,0 +1,75 @@
+# SCAFFOLD: the overview and product sections reflect the project brief; everything marked
+# "Placeholder" (copy, screenshots, metrics) still needs real detail. Add year, role and links when known.
+title: Tribe
+description: A Node.js platform that matches care seekers with care providers in their community, handling bookings and payments.
+glyph: '◎'
+stack: [Node.js]
+tint: accent
+order: 5
+featured: true
+
+blocks:
+  - type: text
+    heading: Overview
+    body: |
+      Tribe is a Node.js platform that matches people looking for care with care providers in their own community. It handles the whole journey, from finding a match through to booking and payment.
+
+      Alongside the marketplace, Tribe offers training for new care providers, a payment system for local authorities and a volunteer management platform.
+
+  - type: media
+    heading: Matching, bookings and payments
+    body: |
+      Care seekers are matched with care providers in their community, and Tribe takes care of bookings and payments end to end.
+
+      Placeholder copy. Explain how matching works and how bookings and payments flow through the system.
+    image: ../../assets/projects/placeholder-dashboard.svg
+    alt: Placeholder screenshot of the Tribe matching and booking flow
+    caption: Replace with a screenshot of matching or booking.
+    layout: full
+
+  - type: media
+    heading: Training for new care providers
+    body: |
+      Tribe offers training that helps new care providers build their skills.
+
+      Placeholder copy. Describe how the training is delivered and tracked.
+    image: ../../assets/projects/placeholder-code.svg
+    alt: Placeholder screenshot of the Tribe training area
+    caption: Replace with a screenshot of the training area.
+    layout: right
+
+  - type: media
+    heading: Direct payments for local authorities
+    body: |
+      Local authorities use Tribe to manage direct payment recipients and their funds.
+
+      Placeholder copy. Explain how funds are allocated, spent and reported on.
+    image: ../../assets/projects/placeholder-dashboard.svg
+    alt: Placeholder screenshot of the Tribe direct payments dashboard
+    caption: Replace with a screenshot of the direct payments system.
+    layout: left
+
+  - type: text
+    heading: Volunteer management
+    body: |
+      Organisations use Tribe's volunteer management platform to manage their volunteers.
+
+      Placeholder copy. Describe the main features, such as recruitment, scheduling or hours tracking.
+
+  - type: text
+    heading: My role
+    body: |
+      Placeholder copy. Describe what you built across these products and the technical decisions you owned.
+
+  - type: metrics
+    heading: At a glance
+    items:
+      - value: '4'
+        label: Products
+        detail: Marketplace, training, direct payments and volunteering
+      - value: '00'
+        label: Placeholder metric
+        detail: Replace with a real figure
+      - value: '00'
+        label: Placeholder metric
+        detail: Replace with a real figure

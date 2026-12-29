@@ -1,52 +1,74 @@
 # SCAFFOLD: the overview reflects the project brief; everything marked "Placeholder"
-# (copy, screenshots, metrics) still needs real detail. Add year, role and links when known.
+# (copy, metrics) still needs real detail. Screenshots are from the test environment. Add year, role and links when known.
 title: Oakma
 description: A web app that care homes use to manage their clients and carers.
 glyph: '⌂'
 stack: [Node.js, GraphQL, Apollo, Next.js, Azure]
 tint: green
 order: 4
-featured: false
+featured: true
 
 blocks:
   - type: text
     heading: Overview
     body: |
-      Oakma is a web app for care homes. It brings the management of clients and carers into one place.
+      Oakma is a web app for care companies, developed by Bronze Labs, consisting of a portal for care manages, mobile app for carers to use during visits and a family portal for nominated family members. It brings the management of clients and carers into one place.
 
-      The back end is a Node.js GraphQL API built with Apollo, the front end is built with Next.js, and the whole platform is hosted on Azure.
+      The back end is a Node.js GraphQL API built with Apollo and hosted on Azure, the front end is built with Next.js and hosted on Vercel.
 
-      Placeholder copy. Describe who uses Oakma day to day and the problem it replaced.
+      Oakma was developed to with the goal of reducing the management overheads of domiciliary care companies, these savings could then be passed on to reduce the cost of care while simultaneously providing carers with fairer pay.
 
+  - type: text
+    heading: My role
+    body: |
+      My primary role was as the lead backend engineer on the project. This meant I was responsible for the project from the design of the data structures, through to setting up autonomous testing and deployment, and monitoring productions logs.
+
+      The primary back end system is a GraphQL API built using Apollo. This is consumed by the next.js frontends for the care manager portal, carer mobile app and family portal.
+
+      The back end is also responsible for multiple AI automations, including the generating of client care plans based on in person pre-assessments, building schedules for care visits, and monitoring visit summaries for health pattern changes that may have otherwise been missed.
+
+      Each of these AI systems has an internal monitoring procedure, when any changes to the AI drafts are logged, and then periodically used as feedback to improve and optimise the AI systems.
   - type: media
     heading: Managing clients
     body: |
-      Placeholder copy. Explain how care homes record and manage their clients in Oakma.
-    image: ../../assets/projects/placeholder-dashboard.svg
-    alt: Placeholder screenshot of the Oakma client management screen
-    caption: Replace with a screenshot of client management.
+      After a carer carries out a pre-assessment in person, Oakma uses AI to generate an initial template of the client's full care plan.
+
+      The care manager reviews the plan before it's published. Once published, it becomes the source for all the visits that client needs.
+    images:
+      - image: ../../assets/projects/oakma/care-plan.png
+        alt: The Oakma care plan builder, showing a new care plan version with goals of care, notes every carer must know and visit types, across four steps from care plan to sign off
+        caption: Building a new care plan version (test data).
+      - image: ../../assets/projects/oakma/client-record.png
+        alt: An Oakma client record overview, showing an about summary, likes and dislikes, well-being baseline, communication and sensory needs, and conditions
+        caption: Client record overview (test data).
     layout: right
 
   - type: media
     heading: Managing carers
     body: |
-      Placeholder copy. Explain how carers are managed, for example rotas, assignments or records.
-    image: ../../assets/projects/placeholder-code.svg
-    alt: Placeholder screenshot of the Oakma carer management screen
-    caption: Replace with a screenshot of carer management.
+      Care managers use Oakma to manage their employees, from onboarding new starters to recording each carer's availability for their working hours.
+
+      A compliance section tracks mandatory training courses, DBS checks and right to work, along with employee supervisions.
+    images:
+      - image: ../../assets/projects/oakma/carer-profile.png
+        alt: An Oakma carer profile overview, showing contracted hours, an about summary, qualifications, contact details, key stats and an emergency contact
+        caption: Carer profile overview (test data).
+      - image: ../../assets/projects/oakma/carer-compliance.png
+        alt: An Oakma carer's compliance tab, showing their DBS check, right to work, mandatory training progress and supervision log
+        caption: DBS, right to work, mandatory training and supervisions (test data).
     layout: left
 
-  - type: text
-    heading: My role
+  - type: media
+    heading: Visit schedule generation
     body: |
-      Placeholder copy. Describe what you built and the technical decisions you owned.
+      Oakma uses AI together with a set of structured priorities to generate weekly schedules for care visits automatically. This cuts the office hours needed to schedule staff.
 
-  - type: metrics
-    heading: At a glance
-    items:
-      - value: '00'
-        label: Placeholder metric
-        detail: Replace with a real figure
-      - value: '00'
-        label: Placeholder metric
-        detail: Replace with a real figure
+      Carers can book time off, and the generator takes their booked leave into account when it builds the schedule. It also considers each carer's total weekly working hours, the Working Time Directive and the travel distance between visits, so carers aren't sent on unnecessary journeys.
+    images:
+      - image: ../../assets/projects/oakma/schedule.png
+        alt: The Oakma Schedule screen, showing a week rota of care visits for each carer, with their scheduled and contracted hours
+        caption: Week rota in the manager portal (test data).
+      - image: ../../assets/projects/oakma/leave.png
+        alt: The Oakma Leave tab, showing a pending annual leave request to approve or decline and a monthly leave calendar for each carer
+        caption: Leave requests and calendar (test data).
+    layout: right
