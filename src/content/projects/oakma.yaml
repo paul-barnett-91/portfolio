@@ -1,0 +1,52 @@
+# SCAFFOLD: the overview reflects the project brief; everything marked "Placeholder"
+# (copy, screenshots, metrics) still needs real detail. Add year, role and links when known.
+title: Oakma
+description: A web app that care homes use to manage their clients and carers.
+glyph: '⌂'
+stack: [Node.js, GraphQL, Apollo, Next.js, Azure]
+tint: green
+order: 4
+featured: false
+
+blocks:
+  - type: text
+    heading: Overview
+    body: |
+      Oakma is a web app for care homes. It brings the management of clients and carers into one place.
+
+      The back end is a Node.js GraphQL API built with Apollo, the front end is built with Next.js, and the whole platform is hosted on Azure.
+
+      Placeholder copy. Describe who uses Oakma day to day and the problem it replaced.
+
+  - type: media
+    heading: Managing clients
+    body: |
+      Placeholder copy. Explain how care homes record and manage their clients in Oakma.
+    image: ../../assets/projects/placeholder-dashboard.svg
+    alt: Placeholder screenshot of the Oakma client management screen
+    caption: Replace with a screenshot of client management.
+    layout: right
+
+  - type: media
+    heading: Managing carers
+    body: |
+      Placeholder copy. Explain how carers are managed, for example rotas, assignments or records.
+    image: ../../assets/projects/placeholder-code.svg
+    alt: Placeholder screenshot of the Oakma carer management screen
+    caption: Replace with a screenshot of carer management.
+    layout: left
+
+  - type: text
+    heading: My role
+    body: |
+      Placeholder copy. Describe what you built and the technical decisions you owned.
+
+  - type: metrics
+    heading: At a glance
+    items:
+      - value: '00'
+        label: Placeholder metric
+        detail: Replace with a real figure
+      - value: '00'
+        label: Placeholder metric
+        detail: Replace with a real figure
