@@ -3,7 +3,7 @@
 title: Oakma
 description: A web app that care homes use to manage their clients and carers.
 glyph: '⌂'
-stack: [Node.js, GraphQL, Apollo, Next.js, Azure]
+stack: [Node.js, TypeScript, GraphQL, PostgreSQL, Apollo, Next.js, Azure]
 type: Professional
 tint: green
 order: 4

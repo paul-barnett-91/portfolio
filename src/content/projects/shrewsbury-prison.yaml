@@ -1,0 +1,31 @@
+# Copy reflects the project details provided. Add year and links if wanted.
+title: Shrewsbury Prison
+description: A DigiTickets integration for a WordPress site that syncs every event and tour from the booking platform through its REST API.
+glyph: '⌗'
+stack: [PHP, WordPress, REST API, DigiTickets]
+type: Professional
+tint: accent
+order: 8
+featured: false
+
+blocks:
+  - type: text
+    heading: Overview
+    body: |
+      Shrewsbury Prison is a visitor attraction offering tours and events, with ticket sales handled by the DigiTickets booking platform.
+
+  - type: text
+    heading: My role
+    body: |
+      I was responsible for integrating DigiTickets with the WordPress site.
+
+  - type: media
+    heading: DigiTickets integration
+    body: |
+      The integration uses the DigiTickets REST API to periodically sync all events and tours into the WordPress backend.
+
+      This keeps the tours and events on the website in step with DigiTickets, where visitors complete their booking.
+    image: ../../assets/projects/shrewsbury-prison/tour-booking.png
+    alt: The DigiTickets booking page for the Shrewsbury Prison guided tour, listing adult, concessionary and child ticket options with prices
+    caption: The guided tour booking page on DigiTickets.
+    layout: right

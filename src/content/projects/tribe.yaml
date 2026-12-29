@@ -2,7 +2,7 @@
 title: Tribe
 description: A platform that matches care seekers with care providers in their community, handling bookings and payments.
 glyph: '◎'
-stack: [Node.js, GraphQL, Apollo, Next.js, Azure]
+stack: [Node.js, GraphQL, Apollo, mySQL, Next.js, Azure]
 type: Professional
 tint: accent
 order: 5
