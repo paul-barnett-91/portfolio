@@ -23,10 +23,11 @@ interface Props {
 }
 
 const { project, prev, next } = Astro.props;
-const { title, description, glyph, stack, tint, year, role, links, blocks } = project.data;
+const { title, description, glyph, stack, type, tint, year, role, links, blocks } = project.data;
 
 const meta = [
 	{ label: 'Stack', value: stack.join(' / ') },
+	{ label: 'Type', value: type },
 	year && { label: 'Year', value: year },
 	role && { label: 'Role', value: role },
 ].filter((item): item is { label: string; value: string } => Boolean(item));

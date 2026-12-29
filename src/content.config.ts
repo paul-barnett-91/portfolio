@@ -6,6 +6,10 @@ import { z } from 'astro/zod';
 export const tints = ['accent', 'warm', 'green'] as const;
 export type Tint = (typeof tints)[number];
 
+/** Whether a project was paid work or a personal project. */
+export const projectTypes = ['Professional', 'Hobby'] as const;
+export type ProjectType = (typeof projectTypes)[number];
+
 /**
  * Body copy for a block. Separate paragraphs with a blank line
  * (use a YAML `|` block scalar to keep the line breaks).
@@ -29,6 +33,7 @@ const projects = defineCollection({
 			description: z.string(),
 			glyph: z.string(),
 			stack: z.array(z.string()),
+			type: z.enum(projectTypes),
 			tint: z.enum(tints).default('accent'),
 			/** Sort order: lower numbers come first. */
 			order: z.number(),

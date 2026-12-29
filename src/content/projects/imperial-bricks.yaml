@@ -1,0 +1,37 @@
+# Copy reflects the project details provided. Screenshots are of the public website, as the
+# back-end portal is no longer accessible. Add year, role and links if wanted.
+title: Imperial Bricks
+description: A Laravel SaaS portal holding all product data, with a REST API powering the public catalogue and Salesforce stock monitoring.
+glyph: '▦'
+stack: [PHP, Laravel, WordPress, REST API, React]
+type: Professional
+tint: warm
+order: 6
+featured: true
+
+blocks:
+  - type: text
+    heading: Overview
+    body: |
+      Imperial Bricks is a SaaS project built with Laravel, alongside a WordPress front end for the public website.
+
+  - type: text
+    heading: My role
+    body: |
+      The main focus of my work was building the Laravel SaaS portal that sits behind the website. This used access tokens as authentication to restrict the API to authorised user.
+
+      I also built the Wordpress front end for the site, including an order service to request samples and a calculator, built with React, to calculate the number of bricks required for a build.
+  - type: media
+    heading: Product catalogue and REST API
+    body: |
+      The portal is a product catalogue that also works as a warehouse management system. It provides a single source of truth for all of Imperial Bricks' product data.
+
+      A REST API gives access to that data. It powers the public product catalogue on the WordPress site, as well as Imperial Bricks' back-end Salesforce setup for monitoring stock levels.
+    images:
+      - image: ../../assets/projects/imperial-bricks/catalogue.png
+        alt: The Bricks category on the Imperial Bricks website, with type, colour and region filters above a grid of brick products
+        caption: The public product catalogue, powered by the portal's REST API.
+      - image: ../../assets/projects/imperial-bricks/product.png
+        alt: The Original London Stock product page on the Imperial Bricks website, showing product photos, downloads and product details such as dimensions, durability and compressive strength
+        caption: A product page, showing product data from the portal.
+    layout: right

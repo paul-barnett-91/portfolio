@@ -1,0 +1,31 @@
+# Copy reflects the project details provided. Add year, role and links if wanted.
+title: Prime & Place
+description: A WordPress property website, built end to end, that syncs its listings from Reapit through a REST API integration.
+glyph: '⌖'
+stack: [PHP, WordPress, REST API]
+type: Professional
+tint: green
+order: 7
+featured: false
+
+blocks:
+  - type: text
+    heading: Overview
+    body: |
+      Prime & Place is a property website built with PHP and WordPress.
+
+  - type: text
+    heading: My role
+    body: |
+      I was responsible for the full build of the project.
+
+  - type: media
+    heading: Property search and Reapit integration
+    body: |
+      The site integrates with Reapit through its REST API to sync property data, so the listings on the website stay in step with Reapit.
+
+      Visitors can then search the synced properties by location, minimum price and number of bedrooms.
+    image: ../../assets/projects/prime-and-place/property-search.png
+    alt: The Prime & Place property search page, with location, price and bedroom filters above a grid of properties for sale
+    caption: Property search, showing listings synced from Reapit.
+    layout: right
