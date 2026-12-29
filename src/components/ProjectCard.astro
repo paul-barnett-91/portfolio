@@ -25,23 +25,25 @@ const idx = `P—${String(index).padStart(2, '0')}`;
 </a>
 
 <style>
-	.project { display: flex; flex-direction: column; overflow: hidden; }
+	.project { display: flex; flex-direction: column; overflow: hidden; --tint: var(--accent); --tint-glow: rgba(74, 222, 128, .14); }
+	.tint-accent { --tint: var(--blue); --tint-glow: rgba(96, 165, 250, .14); }
+	.tint-warm { --tint: var(--amber); --tint-glow: rgba(251, 191, 36, .12); }
+	.tint-green { --tint: var(--accent); --tint-glow: rgba(74, 222, 128, .12); }
 	.top {
-		height: 168px; border-bottom: var(--b); position: relative; display: grid; place-items: center;
-		background-image: radial-gradient(rgba(28, 27, 25, .14) 1px, transparent 1px); background-size: 14px 14px;
+		height: 160px; border-bottom: var(--b); position: relative; display: grid; place-items: center;
+		background-color: #0c1117;
+		background-image: radial-gradient(circle at 50% 55%, var(--tint-glow), transparent 65%), radial-gradient(rgba(139, 150, 165, .14) 1px, transparent 1px);
+		background-size: 100% 100%, 14px 14px;
 	}
-	.tint-accent .top { background-color: var(--accent-tint); }
-	.tint-warm .top { background-color: var(--warm-tint); }
-	.tint-green .top { background-color: var(--green-tint); }
-	.glyph { font-family: var(--mono); font-size: 34px; font-weight: 500; width: 84px; height: 84px; display: grid; place-items: center; background: var(--surface); border: var(--b); border-radius: 4px; transition: transform .25s; }
-	.project:hover .glyph { transform: rotate(-6deg) scale(1.05); }
-	.idx { position: absolute; top: 12px; left: 14px; }
+	.glyph { font-family: var(--mono); font-size: 28px; font-weight: 500; color: var(--tint); width: 76px; height: 76px; display: grid; place-items: center; background: var(--bg); border: 1px solid var(--tint); border-radius: 12px; box-shadow: 0 0 30px var(--tint-glow); transition: transform .25s; }
+	.project:hover .glyph { transform: scale(1.06); }
+	.idx { position: absolute; top: 12px; left: 14px; color: var(--muted); }
 	.body { padding: 22px 24px 24px; flex: 1; display: flex; flex-direction: column; }
-	h3 { font-family: var(--display); font-size: 22px; font-weight: 700; letter-spacing: -.015em; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-	.go { font-size: 18px; color: var(--muted); transition: transform .18s, color .18s; }
-	.project:hover .go { transform: translate(2px, -2px); color: var(--accent); }
+	h3 { font-family: var(--display); font-size: 20px; font-weight: 600; letter-spacing: -.01em; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; transition: color .18s; }
+	.project:hover h3 { color: var(--tint); }
+	.go { font-size: 17px; color: var(--dim); transition: transform .18s, color .18s; }
+	.project:hover .go { transform: translate(2px, -2px); color: var(--tint); }
 	p { color: var(--muted); font-size: 15px; margin-top: 8px; flex: 1; }
-	.stack { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--hair); font-family: var(--mono); font-size: 12px; }
-	.stack span { color: var(--accent); }
-	.stack span + span::before { content: '/'; color: var(--hair); margin-right: 6px; }
+	.stack { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 20px; }
+	.stack span { font-family: var(--mono); font-size: 11.5px; color: var(--tint); background: var(--tint-glow); border-radius: 999px; padding: 3px 10px; }
 </style>

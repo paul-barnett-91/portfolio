@@ -10,26 +10,48 @@ const rows = [
 ---
 
 <div class="idcard card">
-	<div class="head"><span class="eyebrow">Developer profile</span><span class="eyebrow">#0013</span></div>
+	<div class="head">
+		<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+		<span class="eyebrow file">developer-profile.ts</span>
+		<span class="eyebrow">#0013</span>
+	</div>
 	<div class="face"><div class="mono-init">{profile.initials}</div></div>
-	<dl>
-		{rows.map((row) => <><dt>{row.label}</dt><dd>{row.value}</dd></>)}
-	</dl>
+	<div class="code">
+		<div class="line"><span class="ln" aria-hidden="true">1</span><code><span class="k">const</span> <span class="v">developer</span> = {'{'}</code></div>
+		<dl>
+			{rows.map((row, i) => (
+				<div class="line row">
+					<span class="ln" aria-hidden="true">{i + 2}</span>
+					<dt>{row.label.toLowerCase()}<span class="p" aria-hidden="true">:</span></dt>
+					<dd><span class="q" aria-hidden="true">'</span>{row.value}<span class="q" aria-hidden="true">'</span><span class="p" aria-hidden="true">,</span></dd>
+				</div>
+			))}
+		</dl>
+		<div class="line"><span class="ln" aria-hidden="true">{rows.length + 2}</span><code>{'};'}</code></div>
+	</div>
 </div>
 
 <style>
-	.idcard { padding: 0; overflow: hidden; box-shadow: 8px 8px 0 var(--accent-tint), 8px 8px 0 1.5px var(--ink); }
-	.head { display: flex; justify-content: space-between; padding: 12px 18px; border-bottom: var(--b); }
+	.idcard { overflow: hidden; background: var(--surface); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9), 0 0 60px -20px rgba(74, 222, 128, .15); }
+	.head { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-bottom: var(--b); background: var(--surface-2); }
+	.file { color: var(--muted); flex: 1; }
 	.face {
-		aspect-ratio: 5/4; display: grid; place-items: center; border-bottom: var(--b);
-		background-color: var(--accent-tint);
-		background-image: linear-gradient(var(--hair) 1px, transparent 1px), linear-gradient(90deg, var(--hair) 1px, transparent 1px);
-		background-size: 22px 22px;
+		height: 150px; display: grid; place-items: center; border-bottom: var(--b);
+		background-color: #0c1117;
+		background-image: linear-gradient(rgba(74, 222, 128, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(74, 222, 128, .07) 1px, transparent 1px);
+		background-size: 20px 20px;
+		background-position: center;
 	}
-	.mono-init { font-family: var(--display); font-weight: 800; font-size: 88px; letter-spacing: -.04em; width: 168px; height: 168px; display: grid; place-items: center; background: var(--surface); border: var(--b); border-radius: 50%; }
-	dl { display: grid; grid-template-columns: 72px 1fr; font-size: 14.5px; }
-	dt, dd { padding: 11px 18px; border-bottom: 1px solid var(--hair); }
-	dt { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-right: 0; display: flex; align-items: center; }
-	dd { font-weight: 600; }
-	dl > :nth-last-child(-n+2) { border-bottom: 0; }
+	.mono-init { font-family: var(--mono); font-weight: 600; font-size: 40px; width: 96px; height: 96px; display: grid; place-items: center; color: var(--accent); background: var(--bg); border: 1px solid rgba(74, 222, 128, .5); border-radius: 50%; box-shadow: 0 0 0 6px rgba(74, 222, 128, .06), 0 0 40px rgba(74, 222, 128, .25); }
+
+	.code { padding: 16px 18px 18px 8px; font-family: var(--mono); font-size: 13.5px; line-height: 1.95; overflow-x: auto; }
+	.line { display: flex; gap: 8px; white-space: nowrap; }
+	.ln { flex: 0 0 24px; color: var(--dim); opacity: .6; text-align: right; padding-right: 6px; user-select: none; }
+	code { font-family: inherit; color: var(--ink); }
+	.k { color: var(--purple); }
+	.v { color: var(--blue); }
+	.row dt { padding-left: 20px; color: var(--pink); }
+	dd { color: var(--amber); }
+	.p { color: var(--muted); }
+	.q { color: var(--amber); opacity: .7; }
 </style>

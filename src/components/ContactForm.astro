@@ -62,17 +62,18 @@ import { contactForm, profile } from '../data/portfolio';
 	.full { grid-column: 1 / -1; }
 	.botcheck { display: none; }
 	label { display: grid; gap: 8px; }
-	label .eyebrow { color: var(--ink); }
-	input, textarea { font: 15.5px var(--body); border: var(--b); border-radius: 4px; padding: 12px 14px; background: var(--bg); color: var(--ink); outline: none; transition: box-shadow .18s, background .18s; }
-	input::placeholder, textarea::placeholder { color: #a7a298; }
-	input:focus, textarea:focus { background: #fff; box-shadow: 3px 3px 0 var(--accent); }
-	textarea { min-height: 140px; resize: vertical; }
-	.foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 4px; }
+	label .eyebrow { color: var(--muted); }
+	label .eyebrow::before { content: '> '; color: var(--accent); }
+	input, textarea { font: 15px var(--body); border: var(--b); border-radius: 8px; padding: 12px 14px; background: var(--bg); color: var(--ink); outline: none; transition: border-color .18s, box-shadow .18s; }
+	input::placeholder, textarea::placeholder { color: var(--dim); }
+	input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+	textarea { min-height: 150px; resize: vertical; }
+	.foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 4px; flex-wrap: wrap; }
 	.status[data-state='success'] { color: var(--live); }
-	.status[data-state='error'] { color: #c2412d; }
+	.status[data-state='error'] { color: var(--red); }
 	button:disabled { opacity: .6; cursor: progress; transform: none; box-shadow: none; }
 
 	@media (max-width: 920px) {
-		form { grid-template-columns: 1fr; }
+		form { grid-template-columns: 1fr; padding: 28px 24px; }
 	}
 </style>

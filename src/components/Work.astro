@@ -20,20 +20,25 @@ import { cvHref, jobs } from '../data/portfolio';
 </section>
 
 <style>
-	.jobs { border: var(--b); border-radius: 4px; background: var(--surface); overflow: hidden; }
-	.job { display: grid; grid-template-columns: 180px 1fr; align-items: start; gap: 32px; padding: 28px 32px; border-bottom: 1px solid var(--hair); transition: background .18s; }
-	.job:last-child { border-bottom: 0; }
-	.job:hover { background: var(--bg); }
-	.yr { font-family: var(--mono); font-size: 13px; padding-top: 5px; color: var(--muted); }
-	.current .yr { color: var(--ink); }
-	.current .yr::before { content: '●'; color: var(--live); margin-right: 8px; }
-	h3 { font-family: var(--display); font-size: 23px; font-weight: 700; letter-spacing: -.015em; line-height: 1.2; }
-	h3 small { font-family: var(--body); font-size: 15px; font-weight: 500; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
+	.jobs { position: relative; }
+	.jobs::before { content: ''; position: absolute; left: 8px; top: 14px; bottom: 14px; width: 1px; background: linear-gradient(var(--accent), var(--line) 30%, var(--line) 80%, transparent); }
+	.job { position: relative; display: grid; grid-template-columns: 170px 1fr; align-items: start; gap: 32px; padding: 26px 28px 26px 48px; border-radius: var(--radius); border: 1px solid transparent; transition: background .18s, border-color .18s; }
+	.job::before { content: ''; position: absolute; left: 2px; top: 34px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line); }
+	.job + .job { margin-top: 6px; }
+	.job:hover { background: var(--surface); border-color: var(--line); }
+	.current::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow); }
+	.yr { font-family: var(--mono); font-size: 13px; padding-top: 4px; color: var(--dim); }
+	.current .yr { color: var(--accent); }
+	h3 { font-family: var(--display); font-size: 21px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+	h3 small { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--blue); margin-left: 8px; letter-spacing: 0; }
+	h3 small::before { content: '@'; color: var(--dim); }
 	p { margin-top: 6px; color: var(--muted); font-size: 15.5px; max-width: 64ch; }
-	.cv { margin-top: 20px; display: inline-flex; gap: 8px; font-weight: 600; font-size: 15px; border-bottom: 1.5px solid var(--ink); padding-bottom: 1px; }
-	.cv:hover { color: var(--accent); border-color: var(--accent); }
+	.cv { margin: 28px 0 0 48px; display: inline-flex; gap: 8px; font-family: var(--mono); font-size: 14px; color: var(--accent); border: 1px solid rgba(74, 222, 128, .35); border-radius: 8px; padding: 10px 16px; transition: background .18s, border-color .18s; }
+	.cv:hover { background: var(--accent-glow); border-color: var(--accent); }
 
 	@media (max-width: 920px) {
-		.job { grid-template-columns: 1fr; gap: 6px; padding: 22px; }
+		.job { grid-template-columns: 1fr; gap: 6px; padding: 20px 16px 20px 40px; }
+		.job::before { top: 27px; }
+		.cv { margin-left: 40px; }
 	}
 </style>

@@ -19,18 +19,22 @@ import { contactLinks } from '../data/portfolio';
 </section>
 
 <style>
-	.contact { display: grid; grid-template-columns: 1fr 1.35fr; gap: 28px; }
-	.card.side { background: var(--ink); color: var(--bg); padding: 36px 38px; display: flex; flex-direction: column; border-color: var(--ink); }
-	h3 { font-family: var(--display); font-size: 36px; font-weight: 700; letter-spacing: -.03em; line-height: 1.05; margin-bottom: 16px; }
-	h3 span { color: var(--warm); }
-	p { color: #b9b4aa; }
-	.links { margin-top: auto; padding-top: 36px; }
-	.links a { display: flex; justify-content: space-between; padding: 14px 0; border-top: 1px solid #3a3833; font-size: 15px; font-weight: 500; transition: padding .18s, color .18s; }
-	.links a:last-child { border-bottom: 1px solid #3a3833; }
-	.links a span { font-family: var(--mono); font-size: 12px; color: #8b867c; align-self: center; }
-	.links a:hover { color: var(--warm); padding-left: 6px; }
+	.contact { display: grid; grid-template-columns: 1fr 1.35fr; gap: 24px; }
+	.card.side { background: var(--surface-2); padding: 36px 38px; display: flex; flex-direction: column; overflow: hidden; }
+	.card.side::after { content: ''; position: absolute; inset: auto -30% -40% auto; width: 320px; height: 320px; background: radial-gradient(circle, rgba(74, 222, 128, .12), transparent 70%); pointer-events: none; }
+	h3 { font-family: var(--display); font-size: 34px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; margin-bottom: 16px; }
+	h3 span { color: var(--accent); }
+	p { color: var(--muted); }
+	.links { margin-top: auto; padding-top: 36px; position: relative; z-index: 1; }
+	.links a { display: flex; padding: 14px 0; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 14px; transition: padding .18s, color .18s; }
+	.links a::before { content: '→'; color: var(--accent); width: 0; opacity: 0; overflow: hidden; flex-shrink: 0; transition: width .18s, opacity .18s; }
+	.links a:last-child { border-bottom: 1px solid var(--line); }
+	.links a span { margin-left: auto; padding-left: 16px; font-size: 11px; letter-spacing: .06em; color: var(--dim); align-self: center; }
+	.links a:hover { color: var(--accent); }
+	.links a:hover::before { width: 1.6em; opacity: 1; }
 
 	@media (max-width: 920px) {
 		.contact { grid-template-columns: 1fr; }
+		.card.side { padding: 28px 24px; }
 	}
 </style>
